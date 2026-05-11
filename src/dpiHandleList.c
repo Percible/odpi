@@ -47,7 +47,7 @@ int dpiHandleList__addHandle(dpiHandleList *list, void *handle,
 
     dpiMutex__acquire(list->mutex);
     if (list->numUsedSlots == list->numSlots) {
-        numSlots = list->numSlots + 8;
+        numSlots = list->numSlots * 2;
         if (dpiUtils__allocateMemory(numSlots, sizeof(void*), 1,
                 "allocate slots", (void**) &tempHandles, error) < 0) {
             dpiMutex__release(list->mutex);
